@@ -1,0 +1,54 @@
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("recommendation-form");
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        addRecommendation();
+    });
+});
+
+function addRecommendation() {
+    const input = document.getElementById("new_recommendation");
+    const recommendation = input.value.trim();
+
+    if (recommendation !== "") {
+        const newRecommendation = document.createElement("div");
+
+        newRecommendation.className = "recommendation";
+        newRecommendation.textContent = '"' + recommendation + '"';
+
+        document.getElementById("all_recommendations")
+            .appendChild(newRecommendation);
+
+        input.value = "";
+
+        showPopup(true);
+    }
+}
+
+function showPopup(show) {
+    if (show) {
+        const popup = document.createElement("div");
+
+        popup.id = "submission-popup";
+        popup.textContent = "Thank you for leaving a recommendation!";
+
+        Object.assign(popup.style, {
+            position: "fixed",
+            bottom: "80px",
+            right: "20px",
+            backgroundColor: "#7600bc",
+            color: "white",
+            padding: "20px",
+            borderRadius: "10px",
+            boxShadow: "0 4px 15px rgba(0,0,0,0.2)",
+            zIndex: "9999"
+        });
+
+        document.body.appendChild(popup);
+
+        setTimeout(function () {
+            popup.remove();
+        }, 4000);
+    }
+}
